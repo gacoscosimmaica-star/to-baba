@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To Baba ❤️</title>
+
+    <style>
+        body{
+            margin:0;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+            background:#ffe6f0;
+            font-family:Arial, sans-serif;
+            overflow:hidden;
+        }
+
+        h1{
+            color:#ff4d88;
+            margin-bottom:30px;
+        }
+
+        button{
+            padding:15px 40px;
+            font-size:20px;
+            border:none;
+            border-radius:12px;
+            cursor:pointer;
+            margin:10px;
+        }
+
+        .yes{
+            background:white;
+            color:#ff4d88;
+            font-weight:bold;
+        }
+
+        .no{
+            background:red;
+            color:white;
+            font-weight:bold;
+            position:absolute;
+        }
+
+        #videoSection{
+            display:none;
+        }
+
+        video{
+            width:90%;
+            max-width:700px;
+            border-radius:15px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="questionSection">
+    <h1>Love mo ba ko? ❤️</h1>
+
+    <button class="yes" onclick="playVideo()">
+        YES
+    </button>
+
+    <button class="no" id="noBtn">
+        NO
+    </button>
+</div>
+
+<div id="videoSection">
+    <video controls autoplay>
+        <source src="Messenger_creation_425B20CB-1F02-4596-8E69-51CB4714DDAE.mp4" <video controls autoplay width="100%">
+    <source src="Messenger_creation_425B20CB-1F02-4596-8E69-51CB4714DDAE.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+    </video>
+</div>
+
+<script>
+
+function playVideo(){
+    document.getElementById("questionSection").style.display = "none";
+    document.getElementById("videoSection").style.display = "block";
+}
+
+const noBtn = document.getElementById("noBtn");
+
+function moveButton(){
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}
+
+moveButton();
+
+noBtn.addEventListener("mouseover", moveButton);
+
+</script>
+
+</body>
+</html>
